@@ -1,5 +1,6 @@
 #include<stdio.h>
 int GCD(int a, int b){
+    while(b != 0){
     if(a%b ==0){
         return b;
     }
@@ -8,6 +9,7 @@ int GCD(int a, int b){
         int gcd = GCD(b, rem);
         return gcd;
     }
+}
 }
 int main(){
     int a, b;
