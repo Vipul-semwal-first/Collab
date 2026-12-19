@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vipul Semwal | CSE student, C and C++</title>
+<meta name="description" content="Portfolio of Vipul Semwal, first-year B.Tech CSE student at Graphic Era Hill University, Dehradun. C and C++ programming, projects and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&family=IM+Fell+English:ital@0;1&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f1ee;
+    --panel: #efe3df;
+    --ink: #2a2833;
+    --muted: #6b6672;
+    --sage: #4f7461;
+    --rose: #d89a96;
+    --line: #dccdc8;
+    --code-bg: #2a2833;
+    --code-ink: #f3e9e5;
+    --serif: "Young Serif", Georgia, "Times New Roman", serif;
+    --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  [data-theme="dark"] {
+    --bg: #1d1b24;
+    --panel: #2a2733;
+    --ink: #f3ebe8;
+    --muted: #a8a2b0;
+    --sage: #93bda4;
+    --rose: #d89a96;
+    --line: #3a3745;
+    --code-bg: #12111a;
+    --code-ink: #f3e9e5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    transition: background .4s, color .4s;
+    overflow-x: hidden;
+  }
+  a { color: var(--sage); text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; border-radius: 4px; }
+
+  /* Scroll progress */
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--sage); z-index: 50; }
+
+  /* Soft light that follows the cursor */
+  #glow {
+    position: fixed; top: 0; left: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--rose) 38%, transparent), transparent 65%);
+    pointer-events: none; z-index: 0; will-change: transform;
+  }
+
+  header.bar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-family: var(--serif); font-size: 1.15rem; text-decoration: none; color: var(--ink); }
+  .bar nav { display: flex; align-items: center; gap: 22px; }
+  .bar nav a { color: var(--muted); text-decoration: none; font-size: .98rem; padding: 4px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+  .bar nav a:hover, .bar nav a.on { color: var(--ink); border-bottom-color: var(--sage); }
+  #theme {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--panel);
+    display: grid; place-items: center; transition: transform .4s;
+  }
+  #theme:hover { transform: rotate(25deg); }
+
+  .wrap { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 96px 0 24px; scroll-margin-top: 50px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin: 0 0 28px; }
+  p { margin: 0 0 16px; max-width: 62ch; }
+
+  /* Hero */
+  .hero { min-height: calc(100vh - 66px); display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
+  .hello { color: var(--muted); margin: 0 0 6px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3rem, 10vw, 6.6rem); line-height: 1.02; margin: 0 0 18px; letter-spacing: -.01em; }
+  h1 .ch { display: inline-block; opacity: 0; transform: translateY(40px) rotate(4deg); animation: drop .7s cubic-bezier(.2,.8,.2,1) forwards; }
+  h1 .sp { display: inline-block; width: .28em; }
+  @keyframes drop { to { opacity: 1; transform: none; } }
+  .typed { font-size: clamp(1.2rem, 2.6vw, 1.6rem); min-height: 2.2rem; margin: 0 0 28px; }
+  .typed::after { content: ""; display: inline-block; width: 2px; height: 1.1em; background: var(--sage); margin-left: 3px; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 22px; border-radius: 99px;
+    border: 1.5px solid var(--ink); background: transparent; text-decoration: none; color: var(--ink);
+    transition: background .25s, color .25s, transform .25s;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); transform: translateY(-2px); }
+  .btn.fill { background: var(--sage); border-color: var(--sage); color: #fff; }
+  .btn.fill:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .scrollhint { margin-top: 56px; color: var(--muted); font-size: .92rem; display: flex; align-items: center; gap: 10px; }
+  .scrollhint i { width: 1px; height: 38px; background: var(--muted); display: block; transform-origin: top; animation: grow 2s ease-in-out infinite; }
+  @keyframes grow { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* Reveal on scroll */
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* About + code */
+  .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+  .term { background: var(--code-bg); color: var(--code-ink); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(0,0,0,.5); }
+  .term .top { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: rgba(255,255,255,.06); font-size: .85rem; }
+  .term .top b { width: 11px; height: 11px; border-radius: 50%; background: var(--rose); display: block; }
+  .term .top b:nth-child(2) { background: #e3c27a; }
+  .term .top b:nth-child(3) { background: #93bda4; }
+  .term .top span { margin-left: 8px; opacity: .7; }
+  .term pre { margin: 0; padding: 18px; min-height: 148px; font: 14.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .term .out { padding: 0 18px 16px; font: 14.5px/1.6 ui-monospace, Menlo, Consolas, monospace; color: #93bda4; min-height: 40px; }
+  .term .run { margin: 0 18px 18px; padding: 6px 16px; border-radius: 99px; border: 1px solid #93bda4; background: transparent; color: #93bda4; transition: background .2s, color .2s; }
+  .term .run:hover { background: #93bda4; color: #12111a; }
+
+  /* Timeline */
+  .path { list-style: none; margin: 0; padding: 0; position: relative; }
+  .path::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .path .draw { position: absolute; left: 7px; top: 8px; width: 2px; height: 0; background: var(--sage); transition: height 1.4s ease; }
+  .path.in .draw { height: calc(100% - 16px); }
+  .path li { position: relative; padding-left: 38px; margin-bottom: 30px; }
+  .path li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--sage); }
+  .path li.now::before { background: var(--sage); box-shadow: 0 0 0 0 var(--sage); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sage) 55%, transparent); } 70%,100% { box-shadow: 0 0 0 12px transparent; } }
+  .path h3 { font-size: 1.12rem; margin: 0 0 2px; font-weight: 600; }
+  .when { color: var(--muted); font-size: .95rem; margin: 0 0 6px; }
+
+  /* Skills */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .filters button { padding: 6px 16px; border-radius: 99px; border: 1px solid var(--line); background: transparent; transition: all .25s; }
+  .filters button:hover { border-color: var(--sage); }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .skill { padding: 16px 18px; border-radius: 14px; background: var(--panel); transition: transform .3s, opacity .3s, background .3s; }
+  .skill:hover { transform: translateY(-4px) rotate(-.6deg); background: color-mix(in srgb, var(--sage) 18%, var(--panel)); }
+  .skill.hide { display: none; }
+  .skill h3 { margin: 0 0 2px; font-size: 1.15rem; font-weight: 600; }
+  .skill p { margin: 0; font-size: .92rem; color: var(--muted); }
+  .skill:nth-child(3n+2) { border-radius: 14px 14px 14px 30px; }
+  .skill:nth-child(3n+3) { border-radius: 30px 14px 14px 14px; }
+
+  /* Projects */
+  .proj { border-top: 1px solid var(--line); }
+  .proj:last-child { border-bottom: 1px solid var(--line); }
+  .proj button { width: 100%; background: none; border: 0; text-align: left; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .proj h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; transition: transform .3s, color .3s; }
+  .proj button:hover h3 { transform: translateX(8px); color: var(--sage); }
+  .proj .state { color: var(--muted); font-size: .9rem; margin-right: 4px; }
+  .proj .plus { width: 26px; height: 26px; position: relative; flex: none; }
+  .proj .plus::before, .proj .plus::after { content: ""; position: absolute; left: 4px; right: 4px; top: 12px; height: 2px; background: currentColor; transition: transform .35s; }
+  .proj .plus::after { transform: rotate(90deg); }
+  .proj.open .plus::after { transform: rotate(0); }
+  .proj .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+  .proj.open .body { grid-template-rows: 1fr; }
+  .proj .body > div { overflow: hidden; }
+  .proj .body p { padding-bottom: 22px; }
+
+  /* Contact */
+  .contact { list-style: none; padding: 0; margin: 28px 0 0; max-width: 560px; }
+  .contact li { display: flex; gap: 20px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .contact li:last-child { border-bottom: 1px solid var(--line); }
+  .contact span { width: 84px; color: var(--muted); flex: none; }
+  #copy { margin-left: auto; padding: 4px 14px; border: 1px solid var(--line); border-radius: 99px; background: transparent; font-size: .9rem; transition: all .2s; }
+  #copy:hover { background: var(--sage); color: #fff; border-color: var(--sage); }
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 30px); background: var(--ink); color: var(--bg); padding: 10px 20px; border-radius: 99px; opacity: 0; transition: all .35s; z-index: 60; pointer-events: none; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Project rows that open a page */
+  .proj a.row { width: 100%; text-decoration: none; color: inherit; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .proj a.row:hover h3 { transform: translateX(8px); color: var(--sage); }
+  .proj a.row .end { display: flex; align-items: center; gap: 10px; }
+  .proj a.row .state { color: var(--muted); font-size: .9rem; }
+  .proj a.row svg { transition: transform .3s; }
+  .proj a.row:hover svg { transform: translate(3px, -3px); }
+  .proj .links { padding-bottom: 22px; }
+
+  /* Interests: each panel looks like the thing it is about */
+  .ints { display: grid; grid-template-columns: repeat(12, 1fr); gap: 30px; margin-top: 8px; }
+  .int h3 { margin: 0 0 12px; }
+  .int p { max-width: none; }
+  .hist { grid-column: span 7; }
+  .ps { grid-column: span 5; }
+  .cd { grid-column: span 5; }
+  .st { grid-column: span 7; }
+  .rs { grid-column: span 12; }
+
+  /* History: a torn, burnt page */
+  .torn-wrap { filter: drop-shadow(0 18px 20px rgba(0,0,0,.35)); transform: rotate(-.9deg); height: 100%; }
+  .torn {
+    position: relative; height: 100%; min-height: 380px; padding: 46px 40px 44px; overflow: hidden;
+    color: #3a2814; font-family: "IM Fell English", Georgia, serif; font-size: 1.12rem; line-height: 1.6;
+    clip-path: polygon(0% 2%, 3% 0%, 7% 1.5%, 12% 0%, 18% 1.8%, 25% 0.4%, 31% 2%, 38% 0%, 46% 1.6%, 53% 0.2%, 60% 2%, 68% 0.5%, 75% 1.8%, 83% 0%, 90% 1.7%, 96% 0.3%, 100% 2%, 99% 12%, 100% 24%, 98.5% 37%, 100% 50%, 98.8% 63%, 100% 76%, 99% 88%, 100% 97%, 96% 100%, 89% 98.4%, 82% 100%, 74% 98%, 66% 99.8%, 58% 98.2%, 50% 100%, 42% 98.6%, 33% 100%, 26% 98.3%, 17% 100%, 9% 98.5%, 3% 100%, 0.5% 97%, 1.5% 85%, 0% 72%, 1.2% 58%, 0% 45%, 1.4% 30%, 0% 16%);
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(60,28,8,.8), transparent 38%),
+      radial-gradient(ellipse at 100% 100%, rgba(60,28,8,.75), transparent 42%),
+      radial-gradient(ellipse at 100% 0%, rgba(80,40,10,.45), transparent 30%),
+      radial-gradient(ellipse at 0% 100%, rgba(80,40,10,.4), transparent 28%),
+      radial-gradient(circle at 30% 62%, rgba(110,70,20,.28), transparent 14%),
+      radial-gradient(circle at 78% 36%, rgba(90,50,15,.3), transparent 10%),
+      linear-gradient(100deg, transparent 49.6%, rgba(70,40,10,.35) 50%, transparent 50.6%),
+      linear-gradient(0deg, transparent 63.6%, rgba(70,40,10,.3) 64%, transparent 64.6%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 .25 0 0 0 0 .15 0 0 0 0 .05 0 0 0 .38 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"),
+      #d6bf93;
+  }
+  .torn .note { font-style: italic; opacity: .75; margin: 0 0 6px; font-size: .98rem; }
+  .torn h3 { font-weight: 400; font-size: 2.4rem; line-height: 1.1; letter-spacing: .02em; }
+  .torn del { text-decoration-thickness: 2px; opacity: .65; }
+  .redact { background: #2a1a0c; color: transparent; padding: 0 4px; border-radius: 2px; cursor: help; transition: background .4s, color .4s; }
+  .redact:hover, .redact:focus { background: transparent; color: #7a1f12; outline: none; }
+  .torn .small { font-size: .92rem; opacity: .7; margin-top: 18px; }
+  .hole { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--bg) 0 52%, #2a1405 56%, rgba(60,28,8,.65) 72%, transparent 100%); pointer-events: none; }
+  .hole.a { width: 90px; height: 84px; right: 7%; top: 14%; }
+  .hole.b { width: 48px; height: 46px; left: 9%; bottom: 12%; }
+  .ember { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: #ff9a3c; box-shadow: 0 0 8px 2px rgba(255,140,40,.7); opacity: 0; animation: rise 6s linear infinite; pointer-events: none; }
+  @keyframes rise { 0% { transform: translate(0,0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translate(var(--dx, 20px), -340px); opacity: 0; } }
+
+  /* Problem solving: graph paper and a puzzle */
+  .ps {
+    padding: 30px; border-radius: 6px; border: 1px solid #cdd7e8; color: #1f2f4a;
+    font-family: "Caveat", "Comic Sans MS", cursive; font-size: 1.3rem; line-height: 1.35;
+    background: linear-gradient(rgba(70,110,170,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(70,110,170,.2) 1px, transparent 1px), #fbfaf4;
+    background-size: 24px 24px;
+    box-shadow: 0 16px 30px -22px rgba(0,0,0,.45);
+  }
+  .ps h3 { font-size: 2.2rem; font-weight: 700; line-height: 1; }
+  .ps h3 span { display: inline-block; border-bottom: 3px solid #d8574a; border-radius: 2px; }
+  .lo { display: grid; grid-template-columns: repeat(4, 54px); gap: 7px; margin: 18px 0 10px; }
+  .cell { width: 54px; height: 54px; border-radius: 10px; border: 0; background: #2b3b57; transition: background .25s, box-shadow .25s, transform .15s; }
+  .cell:hover { transform: scale(1.05); }
+  .cell.lit { background: #f2b630; box-shadow: 0 0 16px 2px rgba(242,182,48,.65); }
+  .lobar { display: flex; align-items: center; gap: 16px; font-size: 1.15rem; }
+  .lobar button { font-family: inherit; font-size: 1.1rem; padding: 2px 14px; border-radius: 99px; border: 2px solid #1f2f4a; background: transparent; color: #1f2f4a; }
+  .lobar button:hover { background: #1f2f4a; color: #fbfaf4; }
+  #lo-msg { color: #b23a2e; font-weight: 700; min-height: 1.4em; }
+
+  /* Coding: an editor */
+  .cd { background: #14131c; color: #d9d6e8; border-radius: 12px; overflow: hidden; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .86rem; box-shadow: 0 18px 36px -22px rgba(0,0,0,.6); display: flex; flex-direction: column; }
+  .cd .top { display: flex; gap: 7px; align-items: center; padding: 10px 14px; background: #1e1c29; }
+  .cd .top b { width: 11px; height: 11px; border-radius: 50%; background: #d89a96; display: block; }
+  .cd .top b:nth-child(2) { background: #e3c27a; } .cd .top b:nth-child(3) { background: #93bda4; }
+  .cd .top span { margin-left: 8px; opacity: .7; }
+  .cd h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cd pre { margin: 0; padding: 16px 0; counter-reset: ln; flex: 1; overflow-x: auto; }
+  .cd .l { display: block; padding: 0 18px 0 0; white-space: pre; counter-increment: ln; transition: background .2s; }
+  .cd .l:hover { background: rgba(255,255,255,.06); }
+  .cd .l::before { content: counter(ln); display: inline-block; width: 38px; margin-right: 16px; text-align: right; color: #5d5b72; }
+  .k { color: #c49cf0; } .f { color: #7fb0d6; } .s { color: #93bda4; } .c { color: #7c7a92; font-style: italic; } .p { color: #e3c27a; }
+  .caret { display: inline-block; width: 8px; height: 1.1em; background: #93bda4; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  .cd .what { padding: 14px 18px 18px; font-family: var(--sans); font-size: .98rem; color: #c9c6dc; border-top: 1px solid #2a2838; }
+
+  /* Startups: a pitch slide with sticky notes */
+  .st { position: relative; padding: 30px; border-radius: 14px; background: #fffdf7; color: #2a2833; border: 1px solid #ebe3d2; overflow: hidden; box-shadow: 0 16px 30px -22px rgba(0,0,0,.4); }
+  .st h3 { font-weight: 600; font-size: 1.8rem; }
+  .st svg.chart { position: absolute; right: 18px; top: 20px; width: 46%; max-width: 280px; opacity: .9; }
+  .chartline { fill: none; stroke: #2f7d5b; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 2s ease .3s; }
+  .st.in .chartline { stroke-dashoffset: 0; }
+  .st .stxt { max-width: 34ch; position: relative; }
+  .sticks { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 26px; }
+  .stick { width: 160px; min-height: 130px; padding: 14px 14px 10px; font-family: "Caveat", cursive; font-size: 1.25rem; line-height: 1.2; background: #ffe58f; box-shadow: 0 8px 14px -8px rgba(0,0,0,.4); transform: rotate(-3deg); transition: transform .3s, box-shadow .3s; }
+  .stick:nth-child(2) { background: #ffc9d2; transform: rotate(2.5deg); }
+  .stick:nth-child(3) { background: #c9efd9; transform: rotate(-1.5deg); }
+  .stick:hover { transform: rotate(0) translateY(-6px) scale(1.04); box-shadow: 0 16px 22px -10px rgba(0,0,0,.45); }
+  .stick b { display: block; font-size: 1.4rem; }
+  a.stick { display: block; text-decoration: none; color: #2a2833; }
+  a.stick:focus-visible { outline: 3px solid #2f7d5b; }
+  .int { scroll-margin-top: 80px; }
+  .stick { width: 200px; }
+
+  /* Research: a paper */
+  .rs { padding: 38px 44px 34px; background: #fbfaf7; color: #1f1f24; border-radius: 4px; font-family: "Source Serif 4", Georgia, serif; font-size: 1.02rem; line-height: 1.6; box-shadow: 0 16px 30px -22px rgba(0,0,0,.45); border-top: 5px double #1f1f24; }
+  .rs h3 { font-size: 1.9rem; font-weight: 600; text-align: center; margin: 0 0 4px; }
+  .rs .by { text-align: center; font-style: italic; margin: 0 0 18px; font-size: .95rem; color: #55555f; }
+  .rs .cols { column-count: 2; column-gap: 40px; column-rule: 1px solid #dcdcd2; text-align: justify; hyphens: auto; }
+  .rs .cols p { margin: 0 0 12px; }
+  .rs .ab { font-style: italic; font-weight: 600; }
+  .rs .kw { margin-top: 14px; padding-top: 12px; border-top: 1px solid #dcdcd2; font-size: .92rem; color: #55555f; }
+  .ref { position: relative; border: 0; background: none; padding: 0 1px; font: inherit; font-size: .75em; vertical-align: super; color: #2c5f9e; cursor: help; }
+  .ref .tip { position: absolute; left: 50%; bottom: 150%; width: 210px; transform: translate(-50%, 6px); padding: 8px 10px; background: #1f1f24; color: #fbfaf7; font-size: .85rem; line-height: 1.35; font-style: normal; vertical-align: baseline; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 5; text-align: left; }
+  .ref:hover .tip, .ref:focus .tip { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 860px) {
+    .hist, .ps, .cd, .st, .rs { grid-column: span 12; }
+    .rs { padding: 28px 22px; }
+    .rs .cols { column-count: 1; }
+    .st svg.chart { display: none; }
+    .torn { padding: 38px 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ember { display: none; } .chartline { stroke-dashoffset: 0; } }
+
+  footer { padding: 80px 0 40px; color: var(--muted); font-size: .92rem; }
+
+  @media (max-width: 780px) {
+    .bar { padding: 12px 18px; }
+    .bar nav { gap: 14px; }
+    .bar nav a { font-size: .9rem; }
+    .wrap { padding: 0 20px; }
+    .about { grid-template-columns: 1fr; gap: 32px; }
+    #glow { display: none; }
+  }
+  @media (max-width: 520px) { .bar nav a:not(.keep) { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .rv { opacity: 1; transform: none; }
+    #glow { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="glow" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<header class="bar">
+  <a class="logo" href="#top">Vipul Semwal</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#interests">Interests</a>
+    <a href="#contact" class="keep">Contact</a>
+    <button id="theme" aria-label="Switch between light and dark theme" title="Switch theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="wrap" id="top">
+
+  <div class="hero">
+    <p class="hello">Hi, I'm</p>
+    <h1 id="name" aria-label="Vipul Semwal">Vipul Semwal</h1>
+    <p class="typed" id="typed" aria-live="off"></p>
+    <div class="cta">
+      <a class="btn fill" href="#projects">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="scrollhint"><i></i>Scroll</div>
+  </div>
+
+  <section id="about">
+    <h2 class="rv">About me</h2>
+    <div class="about">
+      <div class="rv">
+        <p>I'm a first-year B.Tech Computer Science student at Graphic Era Hill University in Dehradun. I write C and C++, and I like turning what I learn in class into small programs I can run and show.</p>
+        <p>I'm aiming for strong grades and for skills that still matter as AI changes how software gets built. I'm looking for internships, projects and people to build with.</p>
+        <p>[Add one or two sentences here about what got you into coding.]</p>
+      </div>
+      <div class="term rv" aria-label="A small C program you can run">
+        <div class="top"><b></b><b></b><b></b><span>hello.c</span></div>
+        <pre><code id="code"></code></pre>
+        <div class="out" id="out" aria-live="polite"></div>
+        <button class="run" id="run">Run it</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="rv">Education</h2>
+    <ol class="path rv" id="path">
+      <span class="draw"></span>
+      <li class="now">
+        <h3>B.Tech, Computer Science and Engineering</h3>
+        <p class="when">Graphic Era Hill University, Dehradun &middot; 2026 to 2030 (expected)</p>
+        <p>First year, with the second semester starting in January 2027. Coursework in programming fundamentals, with C and C++ as my main languages.</p>
+      </li>
+      <li>
+        <h3>Colonel's Academy</h3>
+        <p class="when">Graduated 2026</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills">
+    <h2 class="rv">Skills</h2>
+    <div class="filters rv" role="group" aria-label="Filter skills">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="lang" aria-pressed="false">Languages</button>
+      <button data-f="tool" aria-pressed="false">Tools</button>
+    </div>
+    <div class="skills rv" id="skills-grid"></div>
+  </section>
+
+  <section id="interests">
+    <h2 class="rv">Interests</h2>
+    <p class="rv">Five things I spend my time on. Each panel is styled the way the interest feels to me.</p>
+    <div class="ints">
+
+      <article class="int hist rv">
+        <div class="torn-wrap"><div class="torn">
+          <span class="hole a"></span><span class="hole b"></span>
+          <p class="note">A fragment, undated.</p>
+          <h3>History</h3>
+          <p>I read history to understand how wars, empires and ideas shaped the world we live in. What pulls me in is how a few <span class="redact" tabindex="0">decisions</span>, made by a few people, ended up changing the lives of millions.</p>
+          <p>Some pages are <del>missing</del>, burnt or <span class="redact" tabindex="0">censored</span>, and working out what really happened from what is left is half the fun.</p>
+          <p class="small">Hover over the black bars to read what was struck out.</p>
+          <div id="embers" aria-hidden="true"></div>
+        </div></div>
+      </article>
+
+      <article class="int ps rv">
+        <h3><span>Problem solving</span></h3>
+        <p>I like a problem that won't give up its answer easily. I try small cases first, draw it out, then look for the pattern.</p>
+        <p>Try this one. Turn every light off. A tap flips that light and the ones next to it.</p>
+        <div class="lo" id="lo" role="group" aria-label="Lights puzzle"></div>
+        <div class="lobar"><span>Taps: <b id="lo-moves">0</b></span><button id="lo-reset">New puzzle</button></div>
+        <div id="lo-msg" role="status" aria-live="polite"></div>
+      </article>
+
+      <article class="int cd rv">
+        <div class="top"><b></b><b></b><b></b><span>coding.cpp</span></div>
+        <h3>Coding</h3>
+        <pre><code><span class="l"><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span></span><span class="l"><span class="k">using namespace</span> std;</span><span class="l"> </span><span class="l"><span class="k">int</span> <span class="f">main</span>() {</span><span class="l">    <span class="c">// I like turning an idea into</span></span><span class="l">    <span class="c">// something that actually runs.</span></span><span class="l">    cout &lt;&lt; <span class="s">"Start in C and C++."</span> &lt;&lt; endl;</span><span class="l">    <span class="c">// Then build bigger, one bug at a time.</span></span><span class="l">    <span class="k">return</span> <span class="p">0</span>;</span><span class="l">}<span class="caret"></span></span></code></pre>
+        <p class="what">Coding is where the rest of this connects. I'm starting with C and C++ and building from there.</p>
+      </article>
+
+      <article class="int st rv" id="projects">
+        <svg class="chart" viewBox="0 0 280 150" aria-hidden="true"><path d="M8 140 H272 M8 140 V8" stroke="#cfc6b3" stroke-width="2" fill="none"/><path class="chartline" d="M14 128 C50 124 70 112 100 100 S150 84 175 58 S235 26 268 14"/></svg>
+        <h3>Projects</h3>
+        <p class="stxt">Every project starts with one real problem and a small team trying to solve it. Open a note to read the full story.</p>
+        <div class="sticks">
+          <a class="stick" href="attune-ergonomics.html"><b>Attune Ergonomics</b>A self-adjusting pen, pitched at Bizhunt. Read the research and product details.</a>
+          <a class="stick" href="palette-eats.html"><b>Palette Eats</b>A food app that learns your taste. Open the project.</a>
+        </div>
+      </article>
+
+      <article class="int rs rv">
+        <h3>Research</h3>
+        <p class="by">Vipul Semwal, Graphic Era Hill University</p>
+        <div class="cols">
+          <p><span class="ab">Abstract.</span> I like to ask why before I build anything. For Attune, that meant starting with how many people live with joint pain in India<button class="ref" aria-label="Reference 1">[1]<span class="tip">WHO COPCORD survey, as cited in the Attune pitch: about one in six Indians have arthritis-related discomfort daily.</span></button> and what existing pens already offer<button class="ref" aria-label="Reference 2">[2]<span class="tip">Fixed ergonomic pens and heat-moldable grips, compared in the Attune pitch deck.</span></button>, and only then designing the mechanism.</p>
+          <p>Good research, to me, means reading what is already known, talking to the people the work is for, and being willing to find out that the first idea was wrong. I want to carry that habit into my B.Tech and beyond.</p>
+        </div>
+        <p class="kw"><i>Keywords:</i> user research, validation, reading papers, asking better questions</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="rv">Contact</h2>
+    <p class="rv">If you have an internship, a project or a question, email me. I reply fastest there.</p>
+    <ul class="contact rv">
+      <li><span>Email</span><a href="mailto:vipulsemwal21@gmail.com">vipulsemwal21@gmail.com</a><button id="copy">Copy</button></li>
+      <li><span>GitHub</span><a href="https://github.com/Vipul-semwal-first">github.com/Vipul-semwal-first</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/vipul-semwal-369a59427">linkedin.com/in/vipul-semwal-369a59427</a></li>
+    </ul>
+  </section>
+
+  <footer>&copy; 2026 Vipul Semwal. Dehradun, India.</footer>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ---------- Edit these lists to change the content ---------- */
+  var ROLES = ['First-year CSE student', 'I write C and C++', 'Learning to build real things'];
+
+  var SKILLS = [
+    { n: 'C',        t: 'lang', d: 'Main language for coursework and practice' },
+    { n: 'C++',      t: 'lang', d: 'Main language for coursework and practice' },
+    { n: 'Python',   t: 'lang', d: 'Learning' },
+    { n: 'HTML & CSS', t: 'lang', d: 'Basics, used to build this page' },
+    { n: 'Git & GitHub', t: 'tool', d: 'Version control for my projects' },
+    { n: 'VS Code',  t: 'tool', d: 'Daily editor' }
+  ];
+
+    var CODE = '#include <stdio.h>\n\nint main() {\n    printf("Hi, I\'m Vipul.\\n");\n    return 0;\n}';
+  var OUTPUT = 'Hi, I\'m Vipul.';
+
+  /* ---------- Name letters ---------- */
+  var nameEl = $('#name'), txt = nameEl.getAttribute('aria-label');
+  nameEl.textContent = '';
+  txt.split('').forEach(function (c, i) {
+    var s = document.createElement('span');
+    s.setAttribute('aria-hidden', 'true');
+    if (c === ' ') { s.className = 'sp'; }
+    else { s.className = 'ch'; s.textContent = c; s.style.animationDelay = (reduce ? 0 : 0.15 + i * 0.06) + 's'; }
+    nameEl.appendChild(s);
+  });
+
+  /* ---------- Typing roles ---------- */
+  var typed = $('#typed');
+  if (reduce) { typed.textContent = ROLES[0]; }
+  else {
+    var ri = 0, ci = 0, del = false;
+    (function tick() {
+      var w = ROLES[ri];
+      typed.textContent = w.slice(0, ci);
+      var delay = del ? 35 : 75;
+      if (!del && ci === w.length) { del = true; delay = 1500; }
+      else if (del && ci === 0) { del = false; ri = (ri + 1) % ROLES.length; delay = 400; }
+      else { ci += del ? -1 : 1; }
+      setTimeout(tick, delay);
+    })();
+  }
+
+  /* ---------- Cursor glow ---------- */
+  var glow = $('#glow');
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    var tx = innerWidth / 2, ty = innerHeight / 3, x = tx, y = ty;
+    addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; });
+    (function move() {
+      x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+      glow.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      requestAnimationFrame(move);
+    })();
+  }
+
+  /* ---------- Scroll: progress, active link ---------- */
+  var bar = $('#progress'), links = document.querySelectorAll('.bar nav a[href^="#"]');
+  function onScroll() {
+    var h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var secs = document.querySelectorAll('section');
+  var spy = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(function (s) { spy.observe(s); });
+
+  /* ---------- Build skills and projects ---------- */
+  var grid = $('#skills-grid');
+  SKILLS.forEach(function (s) {
+    var d = document.createElement('div');
+    d.className = 'skill'; d.dataset.t = s.t;
+    d.innerHTML = '<h3></h3><p></p>';
+    d.children[0].textContent = s.n; d.children[1].textContent = s.d;
+    grid.appendChild(d);
+  });
+  document.querySelectorAll('.filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.filters button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      var f = b.dataset.f;
+      grid.querySelectorAll('.skill').forEach(function (c) { c.classList.toggle('hide', f !== 'all' && c.dataset.t !== f); });
+    });
+  });
+
+  /* ---------- Reveal on scroll + code typing ---------- */
+  var codeEl = $('#code'), typedOnce = false;
+  function typeCode() {
+    if (typedOnce) return; typedOnce = true;
+    if (reduce) { codeEl.textContent = CODE; return; }
+    var i = 0;
+    (function go() { codeEl.textContent = CODE.slice(0, ++i); if (i < CODE.length) setTimeout(go, 28); })();
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.classList.contains('term')) typeCode();
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.rv').forEach(function (el, i) {
+    el.style.transitionDelay = ((i % 3) * 0.08) + 's';
+    io.observe(el);
+  });
+
+  /* ---------- Run button ---------- */
+  var out = $('#out');
+  $('#run').addEventListener('click', function () {
+    typeCode();
+    out.textContent = '';
+    if (reduce) { out.textContent = '$ ./hello\n' + OUTPUT; return; }
+    var s = '$ ./hello  ' + OUTPUT, i = 0;
+    (function go() { out.textContent = s.slice(0, ++i); if (i < s.length) setTimeout(go, 30); })();
+  });
+
+  /* ---------- Copy email ---------- */
+  var toast = $('#toast'), tt;
+  function say(m) { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2200); }
+  $('#copy').addEventListener('click', function () {
+    var mail = 'vipulsemwal21@gmail.com';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(mail).then(function () { say('Email copied'); }, function () { say(mail); });
+    } else { say(mail); }
+  });
+
+  /* ---------- Interests: embers and the lights puzzle ---------- */
+  var em = $('#embers');
+  if (em && !reduce) {
+    for (var e = 0; e < 14; e++) {
+      var sp = document.createElement('span');
+      sp.className = 'ember';
+      sp.style.left = (5 + Math.random() * 90) + '%';
+      sp.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+      sp.style.animationDelay = (Math.random() * 6) + 's';
+      sp.style.animationDuration = (4 + Math.random() * 4) + 's';
+      em.appendChild(sp);
+    }
+  }
+
+  var board = $('#lo'), movesEl = $('#lo-moves'), msg = $('#lo-msg'), cells = [], moves = 0, N4 = 4;
+  for (var ci = 0; ci < N4 * N4; ci++) {
+    var cb = document.createElement('button');
+    cb.className = 'cell'; cb.setAttribute('aria-label', 'Light ' + (ci + 1));
+    cb.addEventListener('click', (function (i) { return function () { tap(i, true); }; })(ci));
+    board.appendChild(cb); cells.push(false);
+  }
+  function tap(i, count) {
+    var r = Math.floor(i / N4), c = i % N4;
+    [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+      var rr = r + d[0], cc = c + d[1];
+      if (rr >= 0 && rr < N4 && cc >= 0 && cc < N4) cells[rr * N4 + cc] = !cells[rr * N4 + cc];
+    });
+    if (count) moves++;
+    draw();
+  }
+  function draw() {
+    cells.forEach(function (v, i) { board.children[i].classList.toggle('lit', v); board.children[i].setAttribute('aria-pressed', v); });
+    movesEl.textContent = moves;
+    msg.textContent = (moves > 0 && cells.every(function (v) { return !v; })) ? 'Solved in ' + moves + ' taps.' : '';
+  }
+  function scramble() {
+    cells = cells.map(function () { return false; }); moves = 0;
+    var k = 0;
+    while (k < 7 || cells.every(function (v) { return !v; })) { tap(Math.floor(Math.random() * 16), false); k++; }
+    draw();
+  }
+  $('#lo-reset').addEventListener('click', scramble);
+  scramble();
+
+  /* ---------- Theme ---------- */
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  $('#theme').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
